@@ -1,0 +1,20 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+authlib = "*"
+fastapi = "*"
+starlette = "*"
+dotenv = "*"
+uvicorn = "*"
+jinja2 = "*"
+itsdangerous = "*"
+python-multipart = "*"
+httpx2 = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.12"

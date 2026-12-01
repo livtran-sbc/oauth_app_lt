@@ -1,0 +1,31 @@
+<html>
+    <head>
+        <title>Multiply two numbers</title>
+    </head>
+    <body>
+        <p>Multiply two numbers!</p>
+        <form action="{{ url_for('page_multiply_post') }}" method="post">
+            <ul>
+                <li>
+                    <label for="a">Enter the first number:</label>
+                    <input type="text" name="a" value="{{ a if showing_result else "" }}" required />
+                </li>
+                <li>
+                    <label for="b">Enter the second number:</label>
+                    <input type="text" name="b" value="{{ b if showing_result else ""}}" required />
+                </li>
+            </ul>
+            <input type="submit" value="Multiply">
+            {% if showing_result %}
+                <p>Your result is...
+                {% if c is none %}
+                    invalid!  Please only multiply whole numbers.
+                {% else %}
+                    <b>{{ c }}</b>!
+                {% endif %}
+            {% endif %}
+            </p>
+        </form>
+        <p><a title="Home page" href="{{ url_for("main_page") }}">Return home</a></p>
+    </body>
+</html>

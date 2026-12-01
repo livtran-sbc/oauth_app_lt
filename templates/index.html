@@ -1,0 +1,15 @@
+<html>
+    <head>
+        <title>Hello!</title>
+    </head>
+    <body>
+        <p>Hello!</p>
+        {% if state.is_logged_in %}
+        <p>Welcome {{ state.name }} (<a href="mailto:{{ state.email }}">{{ state.sunetid }}</a>)!</p>
+        <p><a title="Translate to Pig Latin" href="{{ url_for('page_multiply_get') }}">Multiply two numbers!</a></p>
+        <p><a title="Log out" href="{{ url_for('page_logout') }}">Log out</a></p>
+        {% else %}
+        <p><a title="Log in" href="{{ url_for('page_login_redirect') }}">Please log in</a></p>
+        {% endif %}
+    </body>
+</html>
