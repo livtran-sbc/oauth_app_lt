@@ -153,10 +153,12 @@ async def page_login_process(request: Request):
     try:
         token = await oauth.stanford.authorize_access_token(request)
         if not token:
-            return
+            return RedirectResponse(str(request.url_for("main_page")))
     except Exception as e:
+        # if this were actually an application, I'd display this as an error with a link to return the main page. for
+        # now i'll redirect to the main page automatically
         print('Exception occurred due to {}'.format(e))
-        return
+        return RedirectResponse(str(request.url_for("main_page")))
 
     # `token` is a dict, containing the following keys:
     # * access_token: The OAuth Access Token.
